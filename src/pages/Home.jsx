@@ -25,19 +25,19 @@ function useParallax() {
 
 const arcachonMoments = [
   {
-    title: 'Un soin du visage avec Émilie',
-    text: 'Un temps pour soi et un soin esthétique adapté à sa peau.',
-    img: '/img/arcachon-soin-visage-net.jpg',
+    title: 'Jacuzzi, Sauna & lieu d’exception',
+    text: 'Un loft privatisé avec spa 7 places, sauna 4 places et piscine chauffée.',
+    img: '/img/villa-jacuzzi.jpg',
   },
   {
-    title: 'Du yoga avec Virginie',
-    text: 'Des séances guidées pour bouger, respirer et ralentir.',
+    title: 'Cours de yoga avec Virginie',
+    text: 'Des séances de Yin et Hatha Yoga pour bouger, respirer et ralentir.',
     img: '/img/arcachon-yoga-net.jpg',
   },
   {
-    title: 'Du temps sur le Bassin d’Arcachon',
-    text: 'Le spa, les balades et les repas partagés.',
-    img: '/img/villa-jacuzzi.jpg',
+    title: 'Cercle de femmes & activités',
+    text: 'Tranquille reconnexion, massage bien-être, atelier créatif et balades.',
+    img: '/img/arcachon-cercle-net.jpg',
   },
 ];
 
@@ -99,19 +99,19 @@ export default function Home() {
           <div className="hero-header-row">
             <div className="hero-content-box">
               <div className="hero-kicker-row">
-                <p className="hero-kicker">SUR LE BASSIN D’ARCACHON · WEEK-END ENTRE FEMMES</p>
+                <p className="hero-kicker">OFFRE FLASH · CADEAU DE NOËL · PLUS QUE 4 PLACES SUR 8</p>
               </div>
 
-              <h1>Un week-end où l’on prend soin de vous.</h1>
+              <h1>Détente au féminin dans un lieu d’exception.</h1>
 
               <p className="hero-presentation">
-                Un soin du visage avec Émilie, du yoga avec Virginie, du temps au spa et de bons repas autour d’une même table. Nous vous accueillons dans un loft privatisé sur le Bassin d’Arcachon, en petit groupe de huit femmes maximum. Vous pouvez venir seule ou avec une amie.
+                Jacuzzi 7 places, sauna 4 places, piscine chauffée, cours de yoga, cercle de femmes, activités créatives, massage bien-être et tranquille reconnexion. Nous vous accueillons dans un loft privatisé sur le Bassin d’Arcachon (8 femmes max — plus que 4 places disponibles).
               </p>
 
               <p className="hero-pro-booking-hook">
                 <Calendar size={15} />
                 <span>
-                  Réservez votre parenthèse pour notre prochain week-end <strong>sur le Bassin d’Arcachon</strong>, <strong>du 29 au 31 janvier 2027</strong>.
+                  Vente Flash · Dernières places pour notre week-end <strong>sur le Bassin d’Arcachon</strong>, <strong>du 29 au 31 janvier 2027</strong>.
                 </span>
               </p>
 
@@ -121,11 +121,11 @@ export default function Home() {
                     Découvrir le week-end
                   </Link>
                   <Link to="/reserver/arcachon-entre-femmes" className="btn btn-light hero-book-btn">
-                    Réserver · 29 au 31 janv. 2027
+                    Réserver · Offre Flash 350 €
                   </Link>
                 </div>
                 <p className="hero-price-under-btn">
-                  {arca?.pricePerPerson || 450} € par personne · Hébergement, repas et programme bien-être inclus
+                  Offre Flash {arca?.pricePerPerson || 350} € / pers. · Plus que 4 places sur 8 · Payable en 1x (CB) ou 3x sans frais Klarna
                 </p>
               </div>
             </div>
@@ -137,10 +137,10 @@ export default function Home() {
               aria-label={`Réserver notre prochain week-end sur le Bassin d’Arcachon, ${validatedDates}`}
             >
               <span className="hdc-ring" aria-hidden="true" />
-              <span className="hdc-eyebrow">Prochaine édition</span>
+              <span className="hdc-eyebrow">Offre Flash · 4 places / 8</span>
               <strong className="hdc-days">29 — 31</strong>
               <span className="hdc-month">Janvier 2027</span>
-              <span className="hdc-loc">Sur le Bassin d’Arcachon</span>
+              <span className="hdc-loc">350 € · 1x ou 3x</span>
               <span className="hdc-cta">Réserver →</span>
             </Link>
           </div>
@@ -148,26 +148,26 @@ export default function Home() {
       </section>
 
       {/* BLOC LÉGER ET COMPACT JUSTE EN DESSOUS DU PREMIER ÉCRAN */}
-      <section className="arca-value-bar-wrap" aria-label="Prestations incluses et tarif du week-end Bassin d'Arcachon">
+      <section className="arca-value-bar-wrap" aria-label="Offre Flash et prestations incluses du week-end Bassin d'Arcachon">
         <div className="wrap home-wrap">
           <div className="arca-light-value-box">
             <div className="alv-left">
-              <span className="alv-tag">Prestations incluses dans le programme</span>
-              <h2>Plus de 300 € de soins et de yoga inclus dans le week-end</h2>
+              <span className="alv-tag">OFFRE FLASH · CADEAU DE NOËL · PLUS QUE 4 PLACES SUR 8</span>
+              <h2>Détente au féminin dans un lieu d’exception</h2>
               <p>
-                Soins du visage (dont soin hydrafacial selon la formule) et massages réalisés par Émilie et Virginie, toutes deux esthéticiennes diplômées, cours d’auto-massage du visage et séance de luminothérapie LED, atelier créatif avec Émilie, séances de Yin et de Hatha Yoga avec Virginie et accès au spa et au sauna du loft.
+                Jacuzzi 7 places, sauna 4 places et piscine chauffée en libre accès, cours de Yin et de Hatha Yoga avec Virginie, massage relaxant bien-être, cercle de femmes, atelier créatif avec Émilie, balades océanes et repas partagés pour une tranquille reconnexion à soi.
               </p>
             </div>
 
             <div className="alv-divider" aria-hidden="true" />
 
             <div className="alv-right">
-              <span className="alv-price-label">Tarif du séjour tout compris</span>
+              <span className="alv-price-label">Offre Flash · Plus que 4 places / 8</span>
               <strong className="alv-price-figure">
-                {arca?.pricePerPerson || 450} € <span>/ personne</span>
+                {arca?.pricePerPerson || 350} € <span>/ personne</span>
               </strong>
               <p className="alv-price-note">
-                Hébergement en loft privatisé, repas et soins inclus · Paiement en 1 fois par Carte bancaire ou en 3 fois sans frais avec Klarna
+                Hébergement en loft privatisé, repas, spa &amp; activités inclus · Payable en 1 fois (CB) ou en 3 fois sans frais avec Klarna (3 × 116,67 €)
               </p>
               <div className="alv-actions">
                 <Link to="/experiences/arcachon-entre-femmes" className="alv-link">
@@ -230,20 +230,20 @@ export default function Home() {
             <p className="eyebrow">Qui sommes-nous</p>
             <h2>Émilie et Virginie</h2>
             <p className="founders-intro">
-              <strong>Émilie et Virginie sont toutes les deux esthéticiennes diplômées et réalisent les soins du visage et les massages</strong> lors de vos séjours et journées. Chacune vous accompagne ensuite avec sa spécialité complémentaire : <strong>le yoga avec Virginie</strong> et <strong>les ateliers créatifs avec Émilie</strong>.
+              <strong>Émilie et Virginie sont toutes les deux esthéticiennes diplômées et réalisent vos massages bien-être</strong> lors de vos séjours et journées. Chacune vous accompagne ensuite avec sa spécialité complémentaire : <strong>le yoga avec Virginie</strong> et <strong>les cercles de femmes &amp; ateliers créatifs avec Émilie</strong>.
             </p>
 
             <div className="founder-voice-card">
-              <h3>Émilie · Esthéticienne diplômée &amp; ateliers créatifs</h3>
+              <h3>Émilie · Esthéticienne diplômée, cercles de femmes &amp; ateliers</h3>
               <p>
-                « Je suis esthéticienne diplômée. Avec Virginie, nous réalisons les soins du visage — dont les soins hydrafacial selon l’expérience — et les massages bien-être. J’anime également les ateliers créatifs : j’aime proposer des moments où l’on prend le temps de faire quelque chose de ses mains, de laisser aller son imagination et de retrouver le plaisir de créer. »
+                « Je suis esthéticienne diplômée. Avec Virginie, nous prenons soin de vous avec des massages bien-être et des temps de détente profonde. J’anime également les cercles de femmes et les ateliers créatifs : j’aime proposer des moments où l’on prend le temps de se déposer, de partager et de se reconnecter à soi. »
               </p>
             </div>
 
             <div className="founder-voice-card">
               <h3>Virginie · Esthéticienne diplômée &amp; professeure de yoga</h3>
               <p>
-                « Je suis moi aussi esthéticienne diplômée et je réalise les soins du visage et les massages à vos côtés. Je suis également professeure de yoga diplômée : je vous guide dans des séances de Yin et de Hatha Yoga, avec une attention au rythme de chacune. »
+                « Je suis moi aussi esthéticienne diplômée et je réalise les massages bien-être à vos côtés. Je suis également professeure de yoga diplômée : je vous guide dans des séances de Yin et de Hatha Yoga, avec une attention au rythme de chacune. »
               </p>
             </div>
 
@@ -274,16 +274,16 @@ export default function Home() {
                 <article className="escapade-card featured">
                   <Link to="/experiences/arcachon-entre-femmes" className="escapade-img-link">
                     <img src={arca.image} alt={arca.title} loading="lazy" />
-                    <span className="escapade-status-pill open">Du 29 au 31 janv. 2027 · 8 femmes max</span>
+                    <span className="escapade-status-pill open">Offre Flash · Plus que 4 places / 8</span>
                   </Link>
                   <div className="escapade-body">
-                    <span className="escapade-loc">Sur le Bassin d’Arcachon</span>
-                    <h3>Week-end entre femmes sur le Bassin d’Arcachon</h3>
+                    <span className="escapade-loc">Sur le Bassin d’Arcachon · Cadeau de Noël</span>
+                    <h3>Week-end détente au féminin dans un lieu d’exception</h3>
                     <p>
-                      Week-end en loft privatisé avec spa et sauna : soins du visage et massages avec Émilie et Virginie (toutes deux esthéticiennes diplômées), Yin et Hatha Yoga avec Virginie, atelier créatif avec Émilie, balades et repas partagés.
+                      Loft privatisé avec jacuzzi 7 places, sauna 4 places et piscine chauffée : cours de Yin &amp; Hatha Yoga avec Virginie, cercle de femmes, massage bien-être, ateliers créatifs, balades et tranquille reconnexion.
                     </p>
                     <p className="escapade-meta">
-                      <strong>Du 29 au 31 janvier 2027</strong> · <strong>450 € / pers.</strong> · En 1 fois (CB) ou 3x sans frais Klarna
+                      <strong>Du 29 au 31 janvier 2027</strong> · <strong>Offre Flash 350 € / pers.</strong> · En 1 fois (CB) ou 3x sans frais Klarna
                     </p>
                     <ExperienceCardActions exp={arca} defaultDiscoverLabel="Découvrir l’expérience" />
                   </div>

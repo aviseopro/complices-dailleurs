@@ -83,7 +83,7 @@ export default function Booking() {
   }
 
   const left = seatsLeft(e, bookings, f.slot);
-  const unitPrice = e.pricePerPerson || (isMarrakechFemmes ? 790 : 450);
+  const unitPrice = e.pricePerPerson || (isMarrakechFemmes ? 790 : 350);
   const fullStayAmount = unitPrice * Number(f.places || 1);
   const klarna3x = Math.round((fullStayAmount / 3) * 100) / 100;
   // Lien 1 : Paiement en une fois (450 €) par Carte bancaire (sans Klarna)
@@ -92,7 +92,7 @@ export default function Booking() {
     settings.fullPaymentUrl ||
     e.paymentLink ||
     settings.stripePaymentUrl ||
-    'https://buy.stripe.com/5kQaEZb38efo3Nh8x6afS00';
+    'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01';
   // Lien 2 : Paiement en 3 fois sans frais avec Klarna (3 × 150 €)
   const klarnaLink =
     (e.almaPaymentLink && !e.almaPaymentLink.includes('almapay.com') ? e.almaPaymentLink : null) ||
@@ -102,10 +102,7 @@ export default function Booking() {
   const set = (k) => (ev) =>
     setF({ ...f, [k]: ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value });
 
-  const getPaymentUrlForMethod = (method) => {
-    if (method === 'klarna' || method === 'alma') return klarnaLink;
-    return fullLink;
-  };
+  const getPaymentUrlForMethod = () => fullLink;
 
   // Finalise le règlement une fois payé : envoie le mail de confirmation et affiche le message de bienvenue
   const finalizePaidBooking = async (bookingObj) => {
@@ -285,10 +282,8 @@ export default function Booking() {
       <section className="section vip-booking-page">
         <div className="wrap narrow" role="status">
           <div className="vip-done-banner" style={{ textAlign: 'center', padding: '2.2rem 1.8rem' }}>
-            <span className={`vip-step-pill ${isKlarnaPay ? 'alma' : ''}`} style={{ alignSelf: 'center', marginBottom: '.85rem' }}>
-              {isKlarnaPay
-                ? `Paiement en 3 fois sans frais avec Klarna (3 × ${klarna3x} €) en cours`
-                : `Règlement en une fois de ${fullStayAmount} € par Carte bancaire en cours`}
+            <span className="vip-step-pill" style={{ alignSelf: 'center', marginBottom: '.85rem' }}>
+              Règlement sécurisé de {fullStayAmount} € (1x CB ou 3x sans frais Klarna) en cours
             </span>
             <h2 style={{ margin: '0 0 .6rem', color: '#2a2420' }}>
               Finalisez votre règlement pour valider votre inscription
@@ -320,9 +315,7 @@ export default function Booking() {
                   className="btn btn-sm btn-ghost"
                 >
                   <ExternalLink size={14} />{' '}
-                  {isKlarnaPay
-                    ? `Aller sur la page de paiement 3 fois sans frais avec Klarna (3 × ${klarna3x} €)`
-                    : `Aller sur la page de paiement en une fois (${fullStayAmount} € par Carte bancaire)`}
+                  Aller sur la page de paiement — {fullStayAmount} € (1x ou 3x sans frais)
                 </a>
               )}
 
@@ -487,13 +480,13 @@ export default function Booking() {
               </div>
 
               <div className="vip-email-inclusions">
-                <strong>Plus de 300 € de soins esthétiques &amp; de yoga inclus dans votre séjour</strong>
+                <strong>Détente au féminin dans un lieu d’exception</strong>
                 <p>
                   {e.slug === 'corse'
                     ? 'Séances de Yoga Aérien (avec tissus) et yoga plage avec Virginie, soins esthétiques et massages par Émilie & Virginie, bain sonore et découvertes en Corse du Sud.'
                     : isMarrakechFemmes
                     ? 'Séances de yoga avec Virginie, massage individuel inclus, atelier mosaïque créatif, Riad de charme avec petits-déjeuners et accompagnement par Émilie & Virginie.'
-                    : 'Loft privatisé avec Spa 7 places, Sauna 4 places et piscine chauffée, pension complète gourmande, soin du visage haute technologie, massage relaxant, séance LED, atelier d’auto-massage et séances de yoga avec Virginie & Émilie.'}
+                    : 'Loft privatisé avec Jacuzzi 7 places, Sauna 4 places et piscine chauffée, pension complète gourmande, massage relaxant, cercle de femmes, atelier créatif, balades et cours de Yin & Hatha Yoga avec Virginie & Émilie.'}
                 </p>
               </div>
 
@@ -535,7 +528,7 @@ export default function Booking() {
         <div className="vip-invitation-card">
           <div className="vip-invitation-top">
             <Logo />
-            <span className="vip-invitation-badge">Invitation &amp; Inscription · 8 participantes max</span>
+            <span className="vip-invitation-badge">Offre Flash · Cadeau de Noël · Plus que 4 places / 8</span>
           </div>
 
           <div className="vip-invitation-hero">
@@ -552,33 +545,35 @@ export default function Booking() {
               <p className="vip-invitation-kicker">{e.title.toUpperCase()}</p>
               <h1>Réservez votre place parmi nous</h1>
               <p className="vip-invitation-lead">
-                « Quel bonheur de vous accueillir pour cette parenthèse rien que pour vous ! Indiquez votre e-mail et votre numéro de téléphone ci-dessous, choisissez votre mode de règlement (<strong>je paye en une fois {unitPrice} € par Carte bancaire</strong>, ou <strong>je paye en 3 fois sans frais avec Klarna : 3 × {klarna3x} €</strong>), et recevez votre belle confirmation d’inscription par mail dès votre règlement effectué. »
+                « Quel bonheur de vous accueillir pour cette parenthèse rien que pour vous ! Indiquez votre e-mail et votre numéro de téléphone ci-dessous, puis accédez au règlement de <strong>{unitPrice} €</strong> (sur la page de paiement, vous choisissez de régler <strong>en une fois par Carte bancaire</strong> ou <strong>en 3 fois sans frais avec Klarna : 3 × {klarna3x} €</strong>), et recevez votre belle confirmation d’inscription par mail dès votre règlement effectué. »
               </p>
             </div>
           </div>
 
-          {/* MODES DE RÈGLEMENT EN HAUT DE PAGE : LES 2 ENCARTS */}
-          <div className="vip-top-payment-banner" aria-label="Modes de règlement disponibles dès le début de la page">
+          {/* UN SEUL ACCÈS DE PAIEMENT EN HAUT DE PAGE (1x CB ou 3x sans frais Klarna au choix sur la page) */}
+          <div className="vip-top-payment-banner" aria-label="Accès unique de règlement">
             <div className="vip-top-payment-header">
-              <span className="vip-top-payment-eyebrow">2 modes de règlement au choix · Cliquez pour sélectionner</span>
+              <span className="vip-top-payment-eyebrow">Un seul accès de paiement · Choisissez 1 fois ou 3 fois sans frais</span>
               <span className="vip-top-payment-total">Séjour tout compris : <strong>{unitPrice} € / pers.</strong></span>
             </div>
 
-            <div className="vip-top-payment-grid">
-              {/* Encart 1 : Paiement en une fois à 450 € par Carte bancaire (sans Klarna) */}
+            <div className="vip-top-payment-grid" style={{ gridTemplateColumns: '1fr' }}>
               <div
                 role="button"
                 tabIndex={0}
                 onClick={() => selectMethodAndScroll('full_450')}
                 onKeyDown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && selectMethodAndScroll('full_450')}
-                className={`vip-top-pay-pill full ${f.paymentMethod !== 'klarna' && f.paymentMethod !== 'alma' ? 'active' : ''}`}
+                className="vip-top-pay-pill full active"
               >
-                <div className="vip-top-pay-pill-head">
-                  <span className="vip-top-pay-icon full"><CreditCard size={16} /></span>
-                  <strong>1. Je paye en une fois ({fullStayAmount} €) par Carte bancaire</strong>
+                <div className="vip-top-pay-pill-head" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '.55rem' }}>
+                    <span className="vip-top-pay-icon full"><CreditCard size={16} /></span>
+                    <strong>Régler mon séjour — {fullStayAmount} € (en 1 fois ou en 3 fois sans frais)</strong>
+                  </div>
+                  <AlmaLogo height={16} />
                 </div>
                 <p>
-                  Règlement intégral de votre séjour tout compris (<strong>{fullStayAmount} €</strong>) en une seule fois par <strong>Carte bancaire</strong> (sans proposition de Klarna).
+                  En cliquant ci-dessous, vous choisissez librement sur la page sécurisée : payer <strong>en une fois ({fullStayAmount} € par Carte bancaire)</strong> ou <strong>en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</strong>.
                 </p>
                 <a
                   href={fullLink}
@@ -589,61 +584,32 @@ export default function Booking() {
                     setF((prev) => ({ ...prev, paymentMethod: 'full_450' }));
                   }}
                   className="vip-top-pay-link full"
+                  style={{ alignSelf: 'flex-start' }}
                 >
-                  <span>Payer {fullStayAmount} € en une fois par Carte bancaire</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-
-              {/* Encart 2 : Paiement en 3 fois sans frais avec Klarna */}
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => selectMethodAndScroll('klarna')}
-                onKeyDown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && selectMethodAndScroll('klarna')}
-                className={`vip-top-pay-pill alma ${f.paymentMethod === 'klarna' || f.paymentMethod === 'alma' ? 'active' : ''}`}
-              >
-                <div className="vip-top-pay-pill-head">
-                  <AlmaLogo height={16} />
-                  <strong>2. Je paye en 3 fois sans frais avec Klarna</strong>
-                </div>
-                <p>
-                  Échelonnez le montant de votre séjour (<strong>{fullStayAmount} €</strong>) en <strong>3 × {klarna3x} € sans frais avec Klarna</strong>.
-                </p>
-                <a
-                  href={klarnaLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(ev) => {
-                    ev.stopPropagation();
-                    setF((prev) => ({ ...prev, paymentMethod: 'klarna' }));
-                  }}
-                  className="vip-top-pay-link klarna"
-                >
-                  <span>Je paye en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</span>
+                  <span>Accéder au paiement — {fullStayAmount} € (1x ou 3x sans frais)</span>
                   <ExternalLink size={12} />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Rappel élégant de ce qui est compris ("Plus de 300 € inclus") */}
+          {/* Rappel élégant de ce qui est compris */}
           <div className="vip-stay-summary-strip">
             <div>
-              <strong>Plus de 300 € inclus</strong>
+              <strong>Détente au féminin</strong>
               <span>
                 {e.slug === 'corse'
                   ? 'Soins esthétiques, massages & cours de Yoga Aérien (avec tissus)'
-                  : 'Soins esthétiques professionnels, massage & séances de yoga'}
+                  : 'Jacuzzi, Sauna, cours de yoga, massage & cercle de femmes'}
               </span>
             </div>
             <div>
-              <strong>{e.lodging ? 'Cadre privilégié' : 'Expérience intimiste'}</strong>
+              <strong>{e.lodging ? 'Lieu d’exception' : 'Expérience intimiste'}</strong>
               <span>{e.lodging || e.location}</span>
             </div>
             <div>
-              <strong>1 fois (CB) ou 3x Klarna</strong>
-              <span>Tarif du séjour : {unitPrice} € / pers. · Confirmation par mail après règlement</span>
+              <strong>Offre Flash · {unitPrice} €</strong>
+              <span>Plus que 4 places / 8 · En 1 fois (CB) ou 3x sans frais Klarna</span>
             </div>
           </div>
         </div>
@@ -772,99 +738,46 @@ export default function Booking() {
             </div>
           )}
 
-          {/* ÉTAPE 2 : CHOIX DU MODE DE PAIEMENT — LES 2 ENCARTS */}
+          {/* ÉTAPE 2 : ACCÈS UNIQUE AU PAIEMENT (1x ou 3x sans frais au choix) */}
           <div className="vip-form-section-head" style={{ marginTop: '1.8rem' }}>
             <span className="vip-step-num">2</span>
             <div>
-              <h2>Choisissez votre mode de règlement</h2>
+              <h2>Règlement sécurisé — {fullStayAmount} €</h2>
               <p>
-                <strong>1. Je paye en une fois ({fullStayAmount} €) par Carte bancaire</strong> (sans Klarna), ou <strong>2. Je paye en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</strong>.
+                Choisissez librement sur la page de paiement : <strong>en une fois ({fullStayAmount} € par Carte bancaire)</strong> ou <strong>en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</strong>.
               </p>
             </div>
           </div>
 
-          <div className="vip-payment-choices" role="radiogroup" aria-label="Mode de règlement">
-            {/* Encart 1 : Je paye en une fois (450 €) par Carte bancaire (sans Klarna) */}
-            <label
-              className={`vip-pay-card full ${f.paymentMethod !== 'klarna' && f.paymentMethod !== 'alma' ? 'selected' : ''}`}
-              onClick={() => setF({ ...f, paymentMethod: 'full_450' })}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="full_450"
-                checked={f.paymentMethod !== 'klarna' && f.paymentMethod !== 'alma'}
-                onChange={() => setF({ ...f, paymentMethod: 'full_450' })}
-              />
-              <div className="vip-pay-card-top">
-                <span className="vip-pay-icon full"><CreditCard size={20} /></span>
-                <span className="vip-pay-badge full">Carte bancaire · 1 fois</span>
+          <div className="vip-payment-choices" style={{ gridTemplateColumns: '1fr' }}>
+            <div className="vip-pay-card full selected" style={{ cursor: 'default' }}>
+              <div className="vip-pay-card-top" style={{ paddingRight: 0, justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '.5rem' }}>
+                  <span className="vip-pay-icon full"><CreditCard size={20} /></span>
+                  <span className="vip-pay-badge full">1x Carte bancaire ou 3x sans frais</span>
+                </div>
+                <AlmaLogo height={16} />
               </div>
-              <h3>1. Je paye en une fois ({fullStayAmount} €) par Carte bancaire</h3>
+              <h3>Régler mon séjour — {fullStayAmount} € (en 1 fois ou en 3 fois)</h3>
               <p>
-                Je règle la totalité de mon séjour tout compris (<strong>{fullStayAmount} €</strong>) en une seule fois par <strong>Carte bancaire</strong> (sans proposition de Klarna).
+                En cliquant sur le bouton ci-dessous, vous accédez à notre page de paiement sécurisée où vous pourrez choisir : <strong>Je paye en une fois {fullStayAmount} € par Carte bancaire</strong> ou <strong>Je paye en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</strong>.
               </p>
               <div className="vip-pay-alma-link-row">
                 <a
                   href={fullLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(ev) => {
-                    ev.stopPropagation();
-                    setF({ ...f, paymentMethod: 'full_450' });
-                  }}
                   className="vip-card-alma-link full"
                 >
-                  <span>Payer {fullStayAmount} € en une fois par Carte bancaire</span>
+                  <span>Accéder au paiement — {fullStayAmount} € (1x ou 3x sans frais)</span>
                   <ExternalLink size={13} />
                 </a>
               </div>
               <div className="vip-pay-amount">
-                <span>Paiement en 1 fois (CB) :</span>
-                <strong>{fullStayAmount} €</strong>
+                <span>Total séjour tout compris :</span>
+                <strong>{fullStayAmount} € (ou 3 × {klarna3x} € sans frais)</strong>
               </div>
-            </label>
-
-            {/* Encart 2 : Je paye en 3 fois sans frais avec Klarna */}
-            <label
-              className={`vip-pay-card alma ${f.paymentMethod === 'klarna' || f.paymentMethod === 'alma' ? 'selected' : ''}`}
-              onClick={() => setF({ ...f, paymentMethod: 'klarna' })}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="klarna"
-                checked={f.paymentMethod === 'klarna' || f.paymentMethod === 'alma'}
-                onChange={() => setF({ ...f, paymentMethod: 'klarna' })}
-              />
-              <div className="vip-pay-card-top">
-                <span className="vip-pay-icon alma"><AlmaLogo height={16} /></span>
-                <span className="vip-pay-badge alma">3 fois sans frais</span>
-              </div>
-              <h3>2. Je paye en 3 fois sans frais avec Klarna</h3>
-              <p>
-                Échelonnez le règlement de votre séjour tout compris (<strong>{fullStayAmount} €</strong>) en <strong>3 fois sans frais avec Klarna</strong>, soit <strong>3 × {klarna3x} €</strong>.
-              </p>
-              <div className="vip-pay-alma-link-row">
-                <a
-                  href={klarnaLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(ev) => {
-                    ev.stopPropagation();
-                    setF({ ...f, paymentMethod: 'klarna' });
-                  }}
-                  className="vip-card-alma-link klarna"
-                >
-                  <span>Je paye en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</span>
-                  <ExternalLink size={13} />
-                </a>
-              </div>
-              <div className="vip-pay-amount">
-                <span>3 fois sans frais Klarna :</span>
-                <strong>3 × {klarna3x} €</strong>
-              </div>
-            </label>
+            </div>
           </div>
 
           {/* Consentements */}
@@ -895,14 +808,9 @@ export default function Booking() {
           >
             {submitting ? (
               <span>Ouverture du règlement sécurisé…</span>
-            ) : f.paymentMethod === 'klarna' || f.paymentMethod === 'alma' ? (
-              <>
-                <span>Je paye en 3 fois sans frais avec Klarna (3 × {klarna3x} €)</span>
-                <ArrowRight size={18} />
-              </>
             ) : (
               <>
-                <span>Je paye en une fois ({fullStayAmount} €) par Carte bancaire</span>
+                <span>Accéder au paiement — {fullStayAmount} € (1x ou 3x sans frais)</span>
                 <ArrowRight size={18} />
               </>
             )}

@@ -19,13 +19,14 @@ function load() {
       if (!saved.settings?.heroVideo || saved.settings?.heroVideo === '/videos/hero-arcachon.mp4') {
         saved.settings = { ...saved.settings, heroVideo: defaultData.settings.heroVideo };
       }
-      if (!saved.settings?.stripePaymentUrl) {
+      const OLD_STRIPE = 'https://buy.stripe.com/5kQaEZb38efo3Nh8x6afS00';
+      if (!saved.settings?.stripePaymentUrl || saved.settings?.stripePaymentUrl === OLD_STRIPE) {
         saved.settings = { ...saved.settings, stripePaymentUrl: defaultData.settings.stripePaymentUrl };
       }
-      if (!saved.settings?.almaPaymentUrl || saved.settings?.almaPaymentUrl === 'https://almapay.com/fr-FR') {
+      if (!saved.settings?.almaPaymentUrl || saved.settings?.almaPaymentUrl === 'https://almapay.com/fr-FR' || saved.settings?.almaPaymentUrl === OLD_STRIPE) {
         saved.settings = { ...saved.settings, almaPaymentUrl: defaultData.settings.almaPaymentUrl, almaActive: true };
       }
-      if (!saved.settings?.fullPaymentUrl) {
+      if (!saved.settings?.fullPaymentUrl || saved.settings?.fullPaymentUrl === OLD_STRIPE) {
         saved.settings = { ...saved.settings, fullPaymentUrl: defaultData.settings.fullPaymentUrl };
       }
       if (!saved.settings?.googleScriptUrl) {
@@ -44,7 +45,7 @@ function load() {
       const exps = defaultData.experiences.map((def) => {
         const cur = have.get(def.slug);
         if (!cur) return def;
-        const isLegacyArca = def.slug === 'arcachon-entre-femmes' && (!cur.lodging?.includes('Sauna') || cur.included?.[0]?.includes('90 €') || cur.capacity == null || !cur.included?.[0]?.includes('hydrafacial') || !cur.dates?.length || !cur.intro?.includes('toutes deux esthéticiennes diplômées'));
+        const isLegacyArca = def.slug === 'arcachon-entre-femmes' && (!cur.lodging?.includes('Sauna') || cur.pricePerPerson === 450 || cur.pricePerPerson === 399 || cur.originalPrice != null || cur.capacity === 8 || cur.included?.[0]?.includes('hydrafacial') || !cur.intro?.includes('Offre Flash'));
         const isLegacyArcaMe = def.slug === 'arcachon-mere-enfant' && (cur.kind === 'future' || !cur.program?.length || !cur.intro?.includes('pâte Fimo'));
         const isLegacyTrek = def.slug === 'trek-compostelle' && (cur.kind === 'future' || !cur.included?.[1]?.includes('Pranayama'));
         const isLegacyCorse = def.slug === 'corse' && (cur.kind === 'future' || !cur.program?.length || !cur.intro?.includes('Yoga Aérien'));
@@ -70,13 +71,14 @@ function load() {
           program: refresh ? def.program : cur.program,
           gallery: refresh ? def.gallery : ((cur.gallery && cur.gallery[0]?.src) ? cur.gallery : def.gallery),
           depositPerPlace: (!cur.depositPerPlace || cur.depositPerPlace === 35 || cur.depositPerPlace === 95 || cur.depositPerPlace === 150) ? def.depositPerPlace : cur.depositPerPlace,
-          pricePerPerson: (cur.pricePerPerson == null && def.pricePerPerson != null) ? def.pricePerPerson : cur.pricePerPerson,
-          originalPrice: cur.originalPrice || def.originalPrice,
-          paymentLink: (cur.paymentLink && cur.paymentLink.length > 5) ? cur.paymentLink : def.paymentLink,
+          pricePerPerson: (refresh || cur.pricePerPerson == null) ? def.pricePerPerson : cur.pricePerPerson,
+          originalPrice: refresh ? null : (cur.originalPrice ?? null),
+          paymentLink: (cur.paymentLink && cur.paymentLink.length > 5 && cur.paymentLink !== OLD_STRIPE) ? cur.paymentLink : def.paymentLink,
+          fullPaymentLink: (cur.fullPaymentLink && cur.fullPaymentLink.length > 5 && cur.fullPaymentLink !== OLD_STRIPE) ? cur.fullPaymentLink : def.paymentLink,
           image: refresh ? def.image : (cur.image || def.image),
         };
       });
-      const faq = (!saved.faq || !saved.faq.some((f) => f.a?.includes('Yoga Aérien'))) ? defaultData.faq : saved.faq;
+      const faq = (!saved.faq || saved.faq.some((f) => f.a?.includes('450 €'))) ? defaultData.faq : saved.faq;
       return { ...defaultData, ...saved, experiences: exps, faq };
     }
   } catch {

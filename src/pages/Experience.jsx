@@ -124,49 +124,46 @@ export default function Experience() {
                 <Reveal>
                   <div className="premium-banner" style={{ margin: '2rem 0' }}>
                     <div className="premium-banner-head">
-                      <span className="premium-tag">Plus de 300 € de soins, de yoga et d’ateliers inclus</span>
+                      <span className="premium-tag">Offre Flash · Cadeau de Noël · Plus que 4 places sur 8</span>
                       <h2 id="soins" style={{ marginTop: '.4rem' }}>
-                        Les soins, le yoga et les ateliers créatifs prévus durant votre week-end
+                        Détente au féminin dans un lieu d’exception
                       </h2>
                       <p>
-                        Tout au long du week-end dans notre loft sur le Bassin d’Arcachon, Émilie et Virginie vous accompagnent à travers quatre temps forts complémentaires, déjà compris dans votre séjour :
+                        Tout au long du week-end dans notre loft privatisé sur le Bassin d’Arcachon, Émilie et Virginie vous accompagnent pour une tranquille reconnexion à travers quatre temps forts compris dans votre séjour :
                       </p>
                     </div>
                     <div className="premium-grid">
                       <div className="premium-card">
-                        <span className="premium-badge">Avec Émilie · Inclus</span>
-                        <h4>Soin du visage (dont hydrafacial) &amp; LED</h4>
+                        <span className="premium-badge">Lieu d’exception · Inclus</span>
+                        <h4>Jacuzzi 7 places, Sauna &amp; Piscine</h4>
                         <p>
-                          Un temps pour soi avec un soin du visage adapté à votre peau (soin hydrafacial / haute technologie), complété par un cours d’auto-massage du visage et une séance de luminothérapie LED.
-                        </p>
-                      </div>
-                      <div className="premium-card">
-                        <span className="premium-badge">Avec Émilie · Inclus</span>
-                        <h4>Ateliers créatifs</h4>
-                        <p>
-                          Un vrai moment pour faire quelque chose de ses mains, laisser aller son imagination et retrouver le plaisir simple de créer ensemble autour de la table.
+                          Accès libre et illimité au jacuzzi privatif, au sauna 4 places et à la piscine chauffée du loft pour lâcher prise et savourer l’instant présent.
                         </p>
                       </div>
                       <div className="premium-card">
                         <span className="premium-badge">Avec Virginie · Inclus</span>
-                        <h4>Séances de Yin &amp; Hatha Yoga</h4>
+                        <h4>Cours de Yin &amp; Hatha Yoga</h4>
                         <p>
                           Des séances guidées par Virginie, professeure de yoga diplômée, en salle ou en plein air selon la météo, avec une attention portée au rythme de chacune.
                         </p>
                       </div>
                       <div className="premium-card">
-                        <span className="premium-badge">Bien-être &amp; Bassin · Inclus</span>
-                        <h4>Massage, spa, balades &amp; repas partagés</h4>
+                        <span className="premium-badge">Avec Émilie · Inclus</span>
+                        <h4>Cercles de femmes &amp; activités</h4>
                         <p>
-                          Un massage relaxant individuel, l’accès libre au spa 7 places, au sauna et à la piscine chauffée du loft, les balades sur le Bassin et les repas conviviaux.
+                          Des cercles de femmes en toute bienveillance et des ateliers créatifs pour déposer ses soucis, partager, créer de ses mains et repartir plus légère.
+                        </p>
+                      </div>
+                      <div className="premium-card">
+                        <span className="premium-badge">Détente &amp; Bassin · Inclus</span>
+                        <h4>Massage, balades &amp; repas partagés</h4>
+                        <p>
+                          Un massage relaxant bien-être, des balades ressourçantes sur le Bassin d’Arcachon et des repas conviviaux autour d’une même table.
                         </p>
                       </div>
                     </div>
                     <p className="premium-summary">
-                      <strong>Plus de 300 € de soins et de yoga inclus dans le week-end :</strong> soin du visage haute technologie (dont hydrafacial selon votre peau), massage relaxant, cours d’auto-massage facial et séance LED, ateliers créatifs avec Émilie et séances de Yin et de Hatha Yoga avec Virginie sont compris dans le tarif de <strong>450 € par personne</strong> (hébergement et repas inclus).
-                    </p>
-                    <p className="small" style={{ marginTop: '.6rem', marginBottom: 0 }}>
-                      Il s’agit de soins de bien-être et de beauté ; aucune promesse médicale n’est faite.
+                      <strong>Offre Flash · Cadeau de Noël (plus que 4 places sur 8) :</strong> séjour tout compris (lieu d’exception avec jacuzzi et sauna, cours de yoga, massage bien-être, cercle de femmes, activités, hébergement et repas) au tarif de <strong>350 € par personne</strong>, payable en 1 fois ou en 3 fois sans frais.
                     </p>
                   </div>
                   <ArcachonCommercialPlaque e={e} variant="section" className="arca-inpage-banner" />
@@ -243,18 +240,18 @@ export default function Experience() {
                   </div>
                   <div className="exp-founders-voices">
                     <p className="founders-common-lead">
-                      <strong>Émilie et Virginie sont toutes les deux esthéticiennes diplômées et réalisent les soins du visage et les massages.</strong> Elles vous accompagnent ensuite chacune avec leur spécialité complémentaire : <strong>le yoga avec Virginie</strong> et <strong>les ateliers créatifs avec Émilie</strong>.
+                      <strong>Émilie et Virginie sont toutes les deux esthéticiennes diplômées et réalisent vos massages bien-être.</strong> Elles vous accompagnent ensuite chacune avec sa spécialité complémentaire : <strong>le yoga avec Virginie</strong> et <strong>les cercles de femmes &amp; ateliers créatifs avec Émilie</strong>.
                     </p>
                     <div className="founder-voice-card">
-                      <h3>Émilie · Esthéticienne diplômée &amp; ateliers créatifs</h3>
+                      <h3>Émilie · Esthéticienne diplômée, cercles de femmes &amp; ateliers</h3>
                       <p>
-                        « Je suis esthéticienne diplômée. Avec Virginie, nous réalisons les soins du visage — dont les soins hydrafacial selon l’expérience — et les massages bien-être. J’anime également les ateliers créatifs : j’aime proposer des moments où l’on prend le temps de faire quelque chose de ses mains, de laisser aller son imagination et de retrouver le plaisir de créer. »
+                        « Je suis esthéticienne diplômée. Avec Virginie, nous prenons soin de vous avec des massages bien-être et des temps de détente profonde. J’anime également les cercles de femmes et les ateliers créatifs : j’aime proposer des moments où l’on prend le temps de se déposer, de partager et de se reconnecter à soi. »
                       </p>
                     </div>
                     <div className="founder-voice-card">
                       <h3>Virginie · Esthéticienne diplômée &amp; professeure de yoga</h3>
                       <p>
-                        « Je suis moi aussi esthéticienne diplômée et je réalise les soins du visage et les massages à vos côtés. Je suis également professeure de yoga diplômée : je vous guide dans des séances de Yin et de Hatha Yoga, avec une attention au rythme de chacune. »
+                        « Je suis moi aussi esthéticienne diplômée et je réalise les massages bien-être à vos côtés. Je suis également professeure de yoga diplômée : je vous guide dans des séances de Yin et de Hatha Yoga, avec une attention au rythme de chacune. »
                       </p>
                     </div>
                   </div>
@@ -376,13 +373,13 @@ export default function Experience() {
             {arca && (
               <div className="bk-arca-highlight">
                 <span className="bk-arca-tag">
-                  <Sparkles size={13} /> Tarif du séjour
+                  <Sparkles size={13} /> Offre Flash · Cadeau de Noël · 4 places / 8
                 </span>
                 <div className="bk-arca-dep">
-                  Règlement en <strong>une fois ({euro(e.pricePerPerson || 450)} par Carte bancaire)</strong> ou en <strong>3 fois sans frais avec Klarna (3 × {Math.round((e.pricePerPerson || 450) / 3)} €)</strong>
+                  Règlement en <strong>une fois ({euro(e.pricePerPerson || 350)} par Carte bancaire)</strong> ou en <strong>3 fois sans frais avec Klarna (3 × {((Math.round(((e.pricePerPerson || 350) / 3) * 100)) / 100).toLocaleString('fr-FR')} €)</strong>
                 </div>
                 <div className="bk-arca-total">
-                  Séjour complet tout compris : <strong className="bk-new-price">{euro(e.pricePerPerson || 450)}</strong>
+                  Séjour complet tout compris : <strong className="bk-new-price">{euro(e.pricePerPerson || 350)}</strong>
                 </div>
               </div>
             )}
@@ -440,12 +437,11 @@ export default function Experience() {
                 <>
                   <dt>Modes de règlement</dt>
                   <dd>
-                    <strong>1. Je paye en une fois ({euro(e.pricePerPerson || 450)}) par Carte bancaire</strong> (sans Klarna)
-                    <br />
+                    <strong>En 1 fois ({euro(e.pricePerPerson || 350)} par Carte bancaire)</strong> ou en{' '}
                     <strong>
-                      2. Je paye en 3 fois sans frais avec <AlmaLogo height={15} />
+                      3 fois sans frais avec <AlmaLogo height={15} />
                     </strong>{' '}
-                    (3 × {Math.round((e.pricePerPerson || 450) / 3)} €)
+                    (3 × {((Math.round(((e.pricePerPerson || 350) / 3) * 100)) / 100).toLocaleString('fr-FR')} €)
                   </dd>
                 </>
               )}
@@ -455,26 +451,21 @@ export default function Experience() {
                   <dd>Dès {e.minParticipants} participantes</dd>
                 </>
               )}
-              <dt>Groupe</dt>
+              <dt>Places</dt>
               <dd>
-                {left == null ? `${e.capacity || 8} participantes maximum` : `${left} restantes (${e.capacity || 8} max)`}
+                {arca
+                  ? `Plus que ${left ?? 4} places disponibles (sur 8)`
+                  : left == null
+                  ? `${e.capacity || 8} participantes maximum`
+                  : `${left} restantes (${e.capacity || 8} max)`}
               </dd>
             </dl>
 
             <div style={{ marginTop: '1.1rem', display: 'grid', gap: '.55rem' }}>
               {e.status === 'open' && e.pricePerPerson != null && e.depositPerPlace != null ? (
-                <>
-                  <Link to={`/reserver/${e.slug}`} className="btn btn-terra block">
-                    Réserver
-                  </Link>
-                  <Link
-                    to={`/reserver/${e.slug}?pay=klarna`}
-                    className="btn btn-ghost block"
-                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '.45rem' }}
-                  >
-                    <span>Je paye en 3 fois sans frais avec</span> <AlmaLogo height={15} />
-                  </Link>
-                </>
+                <Link to={`/reserver/${e.slug}`} className="btn btn-terra block">
+                  Réserver — {euro(e.pricePerPerson)} (1x ou 3x sans frais)
+                </Link>
               ) : (
                 <>
                   <Link to={`/contact?sejour=${e.slug}`} className="btn btn-terra block">

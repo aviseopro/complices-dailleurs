@@ -246,3 +246,34 @@ create policy "Seules les administratrices accèdent au journal d'audit"
   on public.admin_audit_logs for all
   using (public.is_admin())
   with check (public.is_admin());
+
+-- 11. QUESTIONNAIRE FESTIVAL (SCAN QR CODE SUR LE STAND)
+create table if not exists public.festival_leads (
+  id uuid primary key default gen_random_uuid(),
+  first_name text,
+  phone text,
+  instagram text,
+  yoga_type text,
+  weekend_priorities text[] not null default '{}',
+  aesthetic_pref text,
+  problematics text[] not null default '{}',
+  circle_vision text,
+  circle_note text,
+  consent_granted boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+alter table public.festival_leads enable row level security;
+
+create policy "Tout le monde peut soumettre le questionnaire festival"
+  on public.festival_leads for insert
+  to anon, authenticated
+  with check (true);
+
+create policy "Seules les administratrices lisent les contacts du festival"
+  on public.festival_leads for select
+  using (public.is_admin());
+
+create policy "Seules les administratrices suppriment les contacts du festival"
+  on public.festival_leads for delete
+  using (public.is_admin());

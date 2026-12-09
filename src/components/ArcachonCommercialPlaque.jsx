@@ -5,33 +5,32 @@ import { AlmaLogo } from './ui.jsx';
 import { euro } from '../data/store.js';
 
 export default function ArcachonCommercialPlaque({ e, variant = 'hero', className = '' }) {
-  const price = e?.pricePerPerson || 450;
-  const original = e?.originalPrice || 550;
+  const price = e?.pricePerPerson || 350;
+  const klarna3x = (Math.round((price / 3) * 100) / 100).toLocaleString('fr-FR');
 
   return (
-    <div className={`arca-commercial-card arca-card-${variant} ${className}`} aria-label="Offre exclusive Bassin d’Arcachon">
+    <div className={`arca-commercial-card arca-card-${variant} ${className}`} aria-label="Offre Flash Bassin d’Arcachon">
       <div className="acc-left">
         <div className="acc-badge-row">
           <span className="acc-badge">
-            <Sparkles size={13} className="acc-spark" /> Offre de départ exclusive · 8 participantes max
+            <Sparkles size={13} className="acc-spark" /> OFFRE FLASH · CADEAU DE NOËL · Plus que 4 places sur 8
           </span>
           <span className="acc-alma-pill">
-            <span className="acc-alma-text">Paiement en 3 fois sans frais avec</span>
+            <span className="acc-alma-text">Payable en 3 fois sans frais avec</span>
             <AlmaLogo height={16} />
           </span>
         </div>
 
         <div className="acc-main-pitch">
           <div className="acc-hook-title">
-            Réservez votre séjour tout compris à <strong className="acc-deposit-val">{price} €</strong> (ou 3 × {Math.round(price / 3)} €)
+            Offre Flash — Votre week-end tout compris à <strong className="acc-deposit-val">{price} €</strong> (ou 3 × {klarna3x} €)
           </div>
           <div className="acc-price-block">
-            <span className="acc-sub-label">Séjour complet tout compris :</span>
-            <span className="acc-old-price">{euro(original)}</span>
+            <span className="acc-sub-label">Détente au féminin · Dernières places :</span>
             <strong className="acc-current-price">{euro(price)}</strong>
             <span className="acc-per-person">/ personne</span>
             <span className="acc-included-note">
-              (Hébergement de charme, pension complète &amp; plus de 300 € de soins de beauté et yoga inclus)
+              (Lieu d’exception avec jacuzzi &amp; sauna, cours de yoga, cercle de femmes, activités &amp; tranquille reconnexion)
             </span>
           </div>
         </div>

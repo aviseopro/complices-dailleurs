@@ -72,7 +72,7 @@ export function createBooking(exp, bookings, form, { demo = true, requirePhone =
   const methodLabel =
     paymentMethod === 'klarna' || paymentMethod === 'alma'
       ? 'Je paye en 3 fois sans frais avec Klarna'
-      : 'Je paye en une fois (450 € par Carte bancaire)';
+      : 'Je paye en une fois 350 euros (par Carte bancaire)';
   return {
     ok: true,
     booking: {
@@ -110,7 +110,7 @@ export function toCsv(bookings) {
   };
   const formatMethod = (m) => {
     if (m === 'klarna' || m === 'alma') return 'Klarna (3 fois sans frais)';
-    return 'Paiement en 1 fois (450€ CB)';
+    return 'Je paye en une fois 350 euros (CB)';
   };
   const rows = bookings.map((b) => [b.reference, b.exp, b.slot, b.name, b.email, b.phone, b.places, b.amount, formatMethod(b.paymentMethod), b.status, formatOptions(b.options), b.createdAt]);
   return [head, ...rows].map((r) => r.map(esc).join(';')).join('\n');

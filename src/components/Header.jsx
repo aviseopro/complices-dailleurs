@@ -78,7 +78,7 @@ export default function Header() {
             <div className="nav-drop-menu" role="menu">
               <NavLink to="/experiences/arcachon-entre-femmes" onClick={close} className="drop-item drop-arcachon" role="menuitem">
                 <strong>Bassin d’Arcachon entre femmes</strong>
-                <small>Week-end en loft privatisé · Soins du visage, spa &amp; yoga</small>
+                <small>Offre Flash 350 € · Jacuzzi, sauna, yoga &amp; détente</small>
               </NavLink>
               <NavLink to="/experiences/corse" onClick={close} className="drop-item drop-corse" role="menuitem">
                 <strong>Corse du Sud entre femmes</strong>

@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     const isKlarna = booking.paymentMethod === 'klarna' || booking.paymentMethod === 'alma';
     const paymentLabel = isKlarna
       ? `Paiement en 3 fois sans frais avec Klarna`
-      : `Paiement en une fois (${booking.amount || 450} € par Carte bancaire)`;
+      : `Paiement en une fois (${booking.amount || 350} € Carte bancaire)`;
 
     const subjectParticipant = `Confirmation de votre inscription — ${experienceTitle || 'Complices d’ailleurs'} (Réf. ${booking.reference})`;
     const subjectAdmin = `✨ Nouvelle inscription : ${booking.name} (${paymentLabel}) — ${booking.reference}`;

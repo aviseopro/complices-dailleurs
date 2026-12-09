@@ -14,6 +14,7 @@ import Cgv from './pages/Cgv.jsx';
 import Admin from './pages/Admin.jsx';
 import MemberSpace from './pages/MemberSpace.jsx';
 import Contest from './pages/Contest.jsx';
+import Festival from './pages/Festival.jsx';
 
 function ScrollTop() {
   const { pathname, hash } = useLocation();
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/mon-espace" element={<MemberSpace />} />
           <Route path="/carnet" element={<MemberSpace />} />
           <Route path="/concours" element={<Contest />} />
+          <Route path="/festival" element={<Festival />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/mentions-legales" element={<Legal />} />
           <Route path="/cgv" element={<Cgv />} />

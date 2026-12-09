@@ -1,6 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useData, update, resetData } from '../data/store.js';
+import { supabase, isSupabaseConfigured } from '../lib/supabaseClient.js';
 import { setStatus, toCsv, seatsLeft } from '../lib/booking.js';
 import {
   buildConfirmationEmailHtml,
@@ -1018,7 +1019,7 @@ function Bookings() {
         email: OFFICIAL_EMAIL,
         phone: '06 29 84 96 53',
         places: 1,
-        amount: 450,
+        amount: 350,
         paymentMethod: 'full_450',
       },
       experience: experiences[0],
@@ -1066,7 +1067,7 @@ function Bookings() {
           <Link to="/paiement" className="btn btn-sm btn-ghost">Voir la page participante →</Link>
         </div>
         <small style={{ color: 'var(--muted)' }}>
-          Email officiel configuré : <strong>{OFFICIAL_EMAIL}</strong> — 2 encarts proposés : <strong>1. Je paye en une fois (450 €) par Carte bancaire (sans Klarna)</strong> et <strong>2. Je paye en 3 fois sans frais avec Klarna (3 × 150 €)</strong>.
+          Email officiel configuré : <strong>{OFFICIAL_EMAIL}</strong> — Accès unique à <strong>350 €</strong> (en 1 fois par Carte bancaire ou en 3 fois sans frais avec Klarna : 3 × 116,67 €).
         </small>
       </div>
 
@@ -1123,7 +1124,7 @@ function Bookings() {
               {b.paymentMethod === 'klarna' || b.paymentMethod === 'alma' ? (
                 <span className="pill waitlist" style={{ fontSize: '.72rem' }}>🩷 Klarna (3 fois sans frais)</span>
               ) : (
-                <span className="pill soon" style={{ fontSize: '.72rem' }}>💳 Payé en 1 fois ({b.amount || 450} € CB)</span>
+                <span className="pill soon" style={{ fontSize: '.72rem' }}>💳 Payé en 1 fois ({b.amount || 350} € CB)</span>
               )}
             </td>
             <td>
@@ -1168,8 +1169,11 @@ function Experiences() {
         <label>Titre<input value={e.title} onChange={(ev) => edit(e.slug, (x) => (x.title = ev.target.value))} /></label>
         <label>Tarif / personne (€)<input type="number" value={e.pricePerPerson ?? ''} onChange={(ev) => edit(e.slug, (x) => (x.pricePerPerson = num(ev.target.value)))} /></label>
         {e.kind === 'preorder' && <label>Pré-réservation / place (€)<input type="number" value={e.depositPerPlace ?? ''} onChange={(ev) => edit(e.slug, (x) => (x.depositPerPlace = num(ev.target.value)))} /></label>}
-        <label>1. Lien Stripe — Je paye en une fois (450 €) par Carte bancaire (sans Klarna)<input value={e.fullPaymentLink || e.paymentLink || ''} placeholder="https://buy.stripe.com/..." onChange={(ev) => edit(e.slug, (x) => { x.fullPaymentLink = ev.target.value; x.paymentLink = ev.target.value; })} /></label>
-        <label>2. Lien Stripe — Je paye en 3 fois sans frais avec Klarna (3 × 150 €)<input value={e.almaPaymentLink || ''} placeholder="https://buy.stripe.com/..." onChange={(ev) => edit(e.slug, (x) => (x.almaPaymentLink = ev.target.value))} /></label>
+        <label>Lien Stripe — Offre Flash 350 € (1x CB ou 3x sans frais Klarna)<input value={e.fullPaymentLink || e.paymentLink || ''} placeholder="https://buy.stripe.com/..." onChange={(ev) => edit(e.slug, (x) => { x.fullPaymentLink = ev.target.value; x.paymentLink = ev.target.value; })} /></label>
+        <label>2. Lien Stripe alternatif (optionnel)<input value={e.almaPaymentLink || ''} placeholder="https://buy.stripe.com/..." onChange={(ev) => edit(e.slug, (x) => (x.almaPaymentLink = ev.target.value))} /></label>
+        <div style={{ gridColumn: '1 / -1', background: '#fffaf3', border: '1px solid #ebd8c0', borderRadius: '10px', padding: '.65rem .85rem', fontSize: '.84rem', color: '#524338', margin: '0 0 .3rem' }}>
+          💡 <strong>Pensez à mettre à jour le montant sur Stripe :</strong> Sur votre Dashboard Stripe (rubrique <em>Paiements &gt; Liens de paiement</em>), créez ou mettez à jour votre lien de paiement au tarif <strong>Offre Flash 350,00 €</strong> (avec Klarna activé pour le 3× sans frais).
+        </div>
         <label>Capacité globale (vide = non communiquée)<input type="number" value={e.capacity ?? ''} onChange={(ev) => edit(e.slug, (x) => (x.capacity = num(ev.target.value)))} /></label>
         <label>Participantes minimum pour maintenir le séjour<input type="number" value={e.minParticipants ?? ''} onChange={(ev) => edit(e.slug, (x) => (x.minParticipants = num(ev.target.value)))} /></label>
         <label>Durée<input value={e.duration || ''} onChange={(ev) => edit(e.slug, (x) => (x.duration = ev.target.value))} /></label>
@@ -1282,8 +1286,8 @@ function Settings() {
         <T k="demoMode" label="Mode démo (aucune transaction réelle)" />
         <T k="salesEnabled" label="Vente officielle Marrakech activée (uniquement après validation légale)" />
         <T k="almaActive" label="Klarna actif (Je paye en 3 fois sans frais avec Klarna)" />
-        <I k="fullPaymentUrl" label="1. Lien Stripe — Je paye en une fois (450 €) par Carte bancaire (sans Klarna)" />
-        <I k="almaPaymentUrl" label="2. Lien Stripe — Je paye en 3 fois sans frais avec Klarna (3 × 150 €)" />
+        <I k="fullPaymentUrl" label="Lien Stripe principal — Offre Flash 350 € (1x CB ou 3x sans frais Klarna)" />
+        <I k="almaPaymentUrl" label="Lien Stripe alternatif (optionnel)" />
         <I k="heroImage" label="Image du hero (chemin ou URL)" />
         <I k="heroVideo" label="Vidéo du hero (optionnelle : chemin .mp4 ou URL — sinon tableau vivant cinemagraph)" />
         <I k="whatsapp" label="Numéro WhatsApp (ex: 0629849653)" />
@@ -1295,6 +1299,154 @@ function Settings() {
         </button>
       </div>
     </>
+  );
+}
+
+// ============================================================================
+// ONGLET FESTIVAL : RÉPONSES COLLECTÉES & QR CODE À IMPRIMER
+// ============================================================================
+function FestivalLeadsManager() {
+  const { festivalLeads: localLeads = [] } = useData();
+  const [remoteLeads, setRemoteLeads] = useState([]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+    supabase
+      .from('festival_leads')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .then(({ data }) => {
+        if (Array.isArray(data)) {
+          setRemoteLeads(
+            data.map((r) => ({
+              id: r.id,
+              createdAt: r.created_at,
+              firstName: r.first_name || '',
+              phone: r.phone || '',
+              instagram: r.instagram || '',
+              yogaType: r.yoga_type || '',
+              weekendPriorities: r.weekend_priorities || [],
+              aestheticPref: r.aesthetic_pref || '',
+              problematics: r.problematics || [],
+              circleVision: r.circle_vision || '',
+              circleNote: r.circle_note || '',
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const festivalLeads = remoteLeads.length > 0 ? remoteLeads : localLeads;
+
+  const exportFestivalCsv = () => {
+    const head = [
+      'Date',
+      'Prénom',
+      'Téléphone portable',
+      'Instagram',
+      'Yoga préféré',
+      'Priorités week-end',
+      'Esthétique (visage/massage)',
+      'Problématiques',
+      'Vision cercles de femmes',
+      'Note libre',
+    ];
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = festivalLeads.map((l) => [
+      l.createdAt ? l.createdAt.slice(0, 16) : '',
+      l.firstName || '',
+      l.phone || '',
+      l.instagram || '',
+      l.yogaType || '',
+      (l.weekendPriorities || []).join(' | '),
+      l.aestheticPref || '',
+      (l.problematics || []).join(' | '),
+      l.circleVision || '',
+      l.circleNote || '',
+    ]);
+    const csv = '\ufeff' + [head, ...rows].map((r) => r.map(esc).join(';')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'festival-contacts-complices-dailleurs.csv';
+    a.click();
+  };
+
+  return (
+    <div style={{ display: 'grid', gap: '1.2rem' }}>
+      <div className="adm-card" style={{ borderLeft: '4px solid var(--terra)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div>
+            <h3 style={{ margin: '0 0 .3rem' }}>🎪 Questionnaire Festival &amp; QR Code direct</h3>
+            <p style={{ margin: 0, fontSize: '.9rem', color: 'var(--muted)' }}>
+              Lien direct : <strong>https://complices-dailleurs.vercel.app/festival</strong>
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem' }}>
+            <Link to="/festival?qr=1" className="btn btn-sm btn-terra">
+              Imprimer l’affiche QR Code
+            </Link>
+            <a href="/img/qr-festival.png" download="qr-code-festival-complices-dailleurs.png" className="btn btn-sm btn-blue">
+              Télécharger le QR Code (PNG)
+            </a>
+            <Link to="/festival" className="btn btn-sm btn-ghost">
+              Ouvrir le questionnaire →
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="adm-card">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between', marginBottom: '.8rem' }}>
+          <h3 style={{ margin: 0 }}>Contacts collectés ({festivalLeads.length})</h3>
+          <button type="button" className="btn btn-sm btn-terra" onClick={exportFestivalCsv} disabled={festivalLeads.length === 0}>
+            Exporter en CSV (Téléphones &amp; Instagram)
+          </button>
+        </div>
+
+        {festivalLeads.length === 0 ? (
+          <p style={{ color: 'var(--muted)' }}>
+            Aucune réponse pour le moment. Partagez ou faites scanner le QR code du festival pour voir apparaître ici tous les numéros de portable, comptes Instagram et préférences !
+          </p>
+        ) : (
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Prénom</th>
+                  <th>Portable</th>
+                  <th>Instagram</th>
+                  <th>Yoga</th>
+                  <th>Esthétique</th>
+                  <th>Priorités week-end</th>
+                  <th>Problématiques</th>
+                  <th>Cercles de femmes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {festivalLeads.map((l) => (
+                  <tr key={l.id}>
+                    <td><small>{l.createdAt?.slice(0, 16).replace('T', ' ')}</small></td>
+                    <td><strong>{l.firstName || '—'}</strong></td>
+                    <td><strong>{l.phone || '—'}</strong></td>
+                    <td><strong>{l.instagram || '—'}</strong></td>
+                    <td><small>{l.yogaType || '—'}</small></td>
+                    <td><small>{l.aestheticPref || '—'}</small></td>
+                    <td><small>{(l.weekendPriorities || []).join(', ') || '—'}</small></td>
+                    <td><small>{(l.problematics || []).join(', ') || '—'}</small></td>
+                    <td>
+                      <small>{l.circleVision || '—'}</small>
+                      {l.circleNote && <div><em>« {l.circleNote} »</em></div>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -1462,6 +1614,7 @@ export default function Admin() {
     members: ['👩 Nos Complices', () => <MembersDirectory selectedMemberId={selectedMemberId} setSelectedMemberId={setSelectedMemberId} />],
     resources: ['🎁 Contenus & Cadeaux', MemberResourcesManager],
     contest: ['✨ Concours Instagram', ContestManager],
+    festival: ['🎪 Festival & QR Code', FestivalLeadsManager],
     bookings: ['💳 Réservations séjours', Bookings],
     exps: ['🌊 Expériences & Tarifs', Experiences],
     faq: ['💬 FAQ & avis', Faq],

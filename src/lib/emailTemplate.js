@@ -26,7 +26,7 @@ export const GOOGLE_APPS_SCRIPT_SNIPPET = `function doPost(e) {
 export function buildConfirmationEmailHtml({ booking, experience, origin = SITE_URL }) {
   const firstName = (booking?.name || 'Chère complice').split(' ')[0];
   const isKlarna = booking?.paymentMethod === 'klarna' || booking?.paymentMethod === 'alma';
-  const priceUnit = experience?.pricePerPerson || 450;
+  const priceUnit = experience?.pricePerPerson || 350;
   const places = Number(booking?.places || 1);
   const stayTotal = priceUnit * places;
   const klarna3x = Math.round((stayTotal / 3) * 100) / 100;
@@ -38,17 +38,17 @@ export function buildConfirmationEmailHtml({ booking, experience, origin = SITE_
 
   const paymentBadge = isKlarna
     ? `Paiement en 3 fois sans frais avec Klarna confirmé (3 × ${klarna3x} €)`
-    : `Règlement intégral en une fois de ${stayTotal} € par Carte bancaire confirmé`;
+    : `Règlement : ${stayTotal} € en une fois (Carte bancaire) confirmé`;
 
   const letterParagraphByMethod = isKlarna
     ? `Nous vous confirmons la bonne prise en compte de votre <strong>paiement en 3 fois sans frais avec Klarna (3 × ${klarna3x} €, soit ${stayTotal} € tout compris)</strong>. Votre place est officiellement réservée sous la référence <strong>${booking?.reference}</strong>.`
-    : `Nous vous confirmons la bonne prise en compte de votre <strong>règlement en une fois de ${stayTotal} € par Carte bancaire</strong>. Votre place est officiellement réservée sous la référence <strong>${booking?.reference}</strong>.`;
+    : `Nous vous confirmons la bonne prise en compte de votre règlement de <strong>${stayTotal} € en une fois par Carte bancaire</strong>. Votre place est officiellement réservée sous la référence <strong>${booking?.reference}</strong>.`;
 
   const paymentActionButtonHtml = '';
 
   const paymentExplanation = isKlarna
     ? `Votre règlement en 3 fois sans frais avec Klarna (3 × ${klarna3x} € sur un total de ${stayTotal} €) est bien enregistré sous la référence ${booking?.reference}.`
-    : `Votre règlement en une fois de ${stayTotal} € par Carte bancaire est bien enregistré sous la référence ${booking?.reference}.`;
+    : `Votre règlement de ${stayTotal} € en une fois par Carte bancaire est bien enregistré sous la référence ${booking?.reference}.`;
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -93,7 +93,7 @@ export function buildConfirmationEmailHtml({ booking, experience, origin = SITE_
                       Chère ${firstName}, bienvenue parmi nous !
                     </h1>
                     <p style="font-size:15px;line-height:1.7;color:#3d332c;margin:0 0 12px;">
-                      Quel bonheur de vous compter parmi nos participantes pour notre parenthèse <strong>${experience?.title || 'Bassin d’Arcachon — Entre femmes'}</strong> (<strong>${dateLabel}</strong>). Toutes les deux esthéticiennes diplômées, nous avons hâte de vous accueillir dans notre loft privatisé, de réaliser vos soins du visage et vos massages, et de partager avec vous les séances de yoga guidées par Virginie et l’atelier créatif animé par Émilie.
+                      Quel bonheur de vous compter parmi nos participantes pour notre parenthèse <strong>${experience?.title || 'Bassin d’Arcachon — Entre femmes'}</strong> (<strong>${dateLabel}</strong>). Nous avons hâte de vous accueillir dans notre loft d’exception (jacuzzi, sauna, piscine chauffée), de vous offrir un moment de détente et de massage bien-être, et de partager avec vous les séances de yoga guidées par Virginie et les cercles de femmes &amp; ateliers animés par Émilie.
                     </p>
                     <p style="font-size:15px;line-height:1.7;color:#3d332c;margin:0;">
                       ${letterParagraphByMethod}
@@ -185,7 +185,7 @@ export function buildConfirmationEmailHtml({ booking, experience, origin = SITE_
 export function buildConfirmationPlainText({ booking, experience }) {
   const firstName = (booking?.name || '').split(' ')[0] || 'Chère complice';
   const isKlarna = booking?.paymentMethod === 'klarna' || booking?.paymentMethod === 'alma';
-  const priceUnit = experience?.pricePerPerson || 450;
+  const priceUnit = experience?.pricePerPerson || 350;
   const places = Number(booking?.places || 1);
   const stayTotal = priceUnit * places;
   const klarna3x = Math.round((stayTotal / 3) * 100) / 100;
