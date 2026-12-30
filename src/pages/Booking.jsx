@@ -272,10 +272,9 @@ export default function Booking() {
     }
   };
 
-  // Écran intermédiaire sobre pendant le règlement en ligne :
-  // AUCUN message « Bienvenue » et AUCUN envoi de mail tant que le règlement n'est pas effectué.
+  // Écran intermédiaire si la participante revient avant d'avoir finalisé sur Stripe :
+  // AUCUN bouton d'auto-validation, AUCUN message « Bienvenue » et AUCUN envoi de mail tant que Stripe n'a pas redirigé après paiement.
   if (awaitingPayment && !done) {
-    const isKlarnaPay = awaitingPayment.paymentMethod === 'klarna' || awaitingPayment.paymentMethod === 'alma';
     const targetPayUrl = getPaymentUrlForMethod(awaitingPayment.paymentMethod);
 
     return (
@@ -283,41 +282,31 @@ export default function Booking() {
         <div className="wrap narrow" role="status">
           <div className="vip-done-banner" style={{ textAlign: 'center', padding: '2.2rem 1.8rem' }}>
             <span className="vip-step-pill" style={{ alignSelf: 'center', marginBottom: '.85rem' }}>
-              Règlement sécurisé de {fullStayAmount} € (1x CB ou 3x sans frais Klarna) en cours
+              En attente de règlement · {fullStayAmount} € (1x CB ou 3x sans frais Klarna)
             </span>
             <h2 style={{ margin: '0 0 .6rem', color: '#2a2420' }}>
-              Finalisez votre règlement pour valider votre inscription
+              Votre inscription n’est pas encore validée
             </h2>
             <p style={{ maxWidth: '52ch', margin: '0 auto 1.4rem', color: '#4a3f38', fontSize: '.95rem', lineHeight: 1.6 }}>
-              La page de paiement sécurisée est prête pour régler votre réservation.{' '}
-              <strong>Une fois votre règlement effectué</strong>, cliquez sur le bouton ci-dessous pour afficher votre message de bienvenue et recevoir votre lettre de confirmation par e-mail de la part de <strong>{OFFICIAL_EMAIL}</strong>.
+              Le règlement de votre séjour n’a pas encore été finalisé sur Stripe.{' '}
+              <strong>Votre place et votre e-mail de confirmation ne seront validés qu’une fois le paiement effectué</strong> sur la page sécurisée ci-dessous.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '.85rem' }}>
-              <button
-                type="button"
-                className="btn btn-terra"
-                style={{ fontWeight: 600, padding: '1rem 1.8rem', fontSize: '1rem' }}
-                disabled={confirmingPay}
-                onClick={() => finalizePaidBooking(awaitingPayment)}
-              >
-                <CheckCircle2 size={19} />
-                <span>
-                  {confirmingPay
-                    ? 'Validation & envoi de votre mail de confirmation…'
-                    : `✓ Mon règlement est effectué — Voir ma confirmation & recevoir mon mail`}
-                </span>
-              </button>
-
               {targetPayUrl && (
                 <a
                   href={targetPayUrl}
-                  className="btn btn-sm btn-ghost"
+                  className="btn btn-terra"
+                  style={{ fontWeight: 600, padding: '1rem 1.8rem', fontSize: '1rem' }}
                 >
-                  <ExternalLink size={14} />{' '}
-                  Aller sur la page de paiement — {fullStayAmount} € (1x ou 3x sans frais)
+                  <ExternalLink size={18} />{' '}
+                  <span>Accéder au paiement sécurisé — {fullStayAmount} € (1x ou 3x sans frais)</span>
                 </a>
               )}
+
+              <p className="small" style={{ maxWidth: '48ch', margin: '.25rem 0', color: 'var(--muted)' }}>
+                Si vous venez tout juste de payer sur Stripe et que la page de confirmation ne s’est pas ouverte, contactez Émilie &amp; Virginie au <strong>{OFFICIAL_PHONE}</strong> ou sur <strong>{OFFICIAL_EMAIL}</strong>.
+              </p>
 
               <button
                 type="button"
@@ -330,7 +319,7 @@ export default function Booking() {
                   setAwaitingPayment(null);
                 }}
               >
-                ← Modifier mes informations avant de payer
+                ← Modifier mes informations
               </button>
             </div>
           </div>
