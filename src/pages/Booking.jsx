@@ -92,7 +92,7 @@ export default function Booking() {
     settings.fullPaymentUrl ||
     e.paymentLink ||
     settings.stripePaymentUrl ||
-    'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01';
+    'https://buy.stripe.com/28E7sNgnsgnw3Nh28IafS02';
   // Lien 2 : Paiement en 3 fois sans frais avec Klarna (3 × 150 €)
   const klarnaLink =
     (e.almaPaymentLink && !e.almaPaymentLink.includes('almapay.com') ? e.almaPaymentLink : null) ||

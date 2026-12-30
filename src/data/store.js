@@ -19,14 +19,17 @@ function load() {
       if (!saved.settings?.heroVideo || saved.settings?.heroVideo === '/videos/hero-arcachon.mp4') {
         saved.settings = { ...saved.settings, heroVideo: defaultData.settings.heroVideo };
       }
-      const OLD_STRIPE = 'https://buy.stripe.com/5kQaEZb38efo3Nh8x6afS00';
-      if (!saved.settings?.stripePaymentUrl || saved.settings?.stripePaymentUrl === OLD_STRIPE) {
+      const OLD_STRIPES = [
+        'https://buy.stripe.com/5kQaEZb38efo3Nh8x6afS00',
+        'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01',
+      ];
+      if (!saved.settings?.stripePaymentUrl || OLD_STRIPES.includes(saved.settings?.stripePaymentUrl)) {
         saved.settings = { ...saved.settings, stripePaymentUrl: defaultData.settings.stripePaymentUrl };
       }
-      if (!saved.settings?.almaPaymentUrl || saved.settings?.almaPaymentUrl === 'https://almapay.com/fr-FR' || saved.settings?.almaPaymentUrl === OLD_STRIPE) {
+      if (!saved.settings?.almaPaymentUrl || saved.settings?.almaPaymentUrl === 'https://almapay.com/fr-FR' || OLD_STRIPES.includes(saved.settings?.almaPaymentUrl)) {
         saved.settings = { ...saved.settings, almaPaymentUrl: defaultData.settings.almaPaymentUrl, almaActive: true };
       }
-      if (!saved.settings?.fullPaymentUrl || saved.settings?.fullPaymentUrl === OLD_STRIPE) {
+      if (!saved.settings?.fullPaymentUrl || OLD_STRIPES.includes(saved.settings?.fullPaymentUrl)) {
         saved.settings = { ...saved.settings, fullPaymentUrl: defaultData.settings.fullPaymentUrl };
       }
       if (!saved.settings?.googleScriptUrl) {
@@ -73,8 +76,8 @@ function load() {
           depositPerPlace: (!cur.depositPerPlace || cur.depositPerPlace === 35 || cur.depositPerPlace === 95 || cur.depositPerPlace === 150) ? def.depositPerPlace : cur.depositPerPlace,
           pricePerPerson: (refresh || cur.pricePerPerson == null) ? def.pricePerPerson : cur.pricePerPerson,
           originalPrice: refresh ? null : (cur.originalPrice ?? null),
-          paymentLink: (cur.paymentLink && cur.paymentLink.length > 5 && cur.paymentLink !== OLD_STRIPE) ? cur.paymentLink : def.paymentLink,
-          fullPaymentLink: (cur.fullPaymentLink && cur.fullPaymentLink.length > 5 && cur.fullPaymentLink !== OLD_STRIPE) ? cur.fullPaymentLink : def.paymentLink,
+          paymentLink: (cur.paymentLink && cur.paymentLink.length > 5 && !OLD_STRIPES.includes(cur.paymentLink)) ? cur.paymentLink : def.paymentLink,
+          fullPaymentLink: (cur.fullPaymentLink && cur.fullPaymentLink.length > 5 && !OLD_STRIPES.includes(cur.fullPaymentLink)) ? cur.fullPaymentLink : def.paymentLink,
           image: refresh ? def.image : (cur.image || def.image),
         };
       });

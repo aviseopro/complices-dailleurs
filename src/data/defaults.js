@@ -8,9 +8,9 @@ export const defaultData = {
     almaActive: true, // Paiement en plusieurs fois avec Klarna activé
     heroImage: '/img/hero-arcachon-net.jpg',
     heroVideo: '/videos/hero-arcachon.mp4?v=2',
-    stripePaymentUrl: 'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01',
-    almaPaymentUrl: 'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01',
-    fullPaymentUrl: 'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01',
+    stripePaymentUrl: 'https://buy.stripe.com/28E7sNgnsgnw3Nh28IafS02',
+    almaPaymentUrl: 'https://buy.stripe.com/28E7sNgnsgnw3Nh28IafS02',
+    fullPaymentUrl: 'https://buy.stripe.com/28E7sNgnsgnw3Nh28IafS02',
     googleScriptUrl: 'https://script.google.com/macros/s/AKfycbww9COYgKZyElF4jeaiy9uIoFGrqkF4iZgMdCi8_BqnJqDkZL13Sv_DKogxBj0nFGq_/exec',
     gmailAppPassword: '',
     whatsapp: '0629849653',
@@ -31,7 +31,7 @@ export const defaultData = {
       kind: 'preorder', // preorder | booking | future
       minParticipants: 8,
       depositPerPlace: 100,
-      paymentLink: 'https://buy.stripe.com/9B67sNdbg8V4bfJ5kUafS01',
+      paymentLink: 'https://buy.stripe.com/28E7sNgnsgnw3Nh28IafS02',
       pricePerPerson: 350,
       originalPrice: null,
       capacity: 4,
