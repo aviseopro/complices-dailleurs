@@ -22,6 +22,7 @@ import {
   buildConfirmationEmailHtml,
   buildGmailComposeUrl,
   sendBookingConfirmationEmail,
+  notifyFoundersLead,
 } from '../lib/emailTemplate.js';
 
 export default function Booking() {
@@ -243,6 +244,16 @@ export default function Booking() {
     try {
       localStorage.setItem('cda-pending-booking-v1', JSON.stringify(res.booking));
     } catch (_) {}
+
+    // Alerte silencieuse envoyée uniquement à Émilie & Virginie (même si la personne ne finalise pas son paiement sur Stripe)
+    await Promise.race([
+      notifyFoundersLead({
+        subject: `⏳ Intention d’inscription (pas encore payée) : ${res.booking.name} — ${res.booking.reference}`,
+        text: `Une personne vient de remplir le formulaire d’inscription et part vers Stripe (PAIEMENT NON ENCORE EFFECTUÉ) :\n\nSéjour : ${e.title}\nNom : ${res.booking.name}\nEmail : ${res.booking.email}\nTéléphone : ${res.booking.phone}\nPlaces : ${res.booking.places}\nMontant : ${res.booking.amount} €\nRéférence : ${res.booking.reference}\n\nSi vous ne recevez pas ensuite le mail de confirmation « Inscription confirmée » (ou de paiement Stripe), c’est qu’elle n’a pas finalisé le règlement.`,
+        settings,
+      }),
+      new Promise((r) => setTimeout(r, 400)),
+    ]);
 
     const targetPaymentUrl = getPaymentUrlForMethod(f.paymentMethod);
 

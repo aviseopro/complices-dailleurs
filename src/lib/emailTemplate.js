@@ -302,3 +302,35 @@ export async function sendBookingConfirmationEmail({ booking, experience, settin
 
   return results;
 }
+
+// Alerte silencieuse envoyée uniquement à Émilie & Virginie (complicesdailleurs@gmail.com) :
+// - Abonnement newsletter
+// - Intention d'inscription avant paiement Stripe (permet de voir qui s'est inscrit même sans avoir payé)
+export async function notifyFoundersLead({ subject, text, html, settings }) {
+  const googleScriptUrl =
+    settings?.googleScriptUrl ||
+    (typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.VITE_GOOGLE_SCRIPT_URL : '') ||
+    DEFAULT_GOOGLE_SCRIPT_URL;
+
+  if (!googleScriptUrl || !googleScriptUrl.startsWith('https://script.google.com/')) {
+    return false;
+  }
+
+  try {
+    await fetch(googleScriptUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        to: OFFICIAL_EMAIL,
+        replyTo: OFFICIAL_EMAIL,
+        subject,
+        text,
+        html: html || `<div style="font-family:sans-serif;line-height:1.6;">${text.replace(/\n/g, '<br/>')}</div>`,
+      }),
+    });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
